@@ -60,15 +60,15 @@ def run_exp01_spurious_correlation(n: int = 4000, seed: int = 0) -> dict[str, An
     )
     corr = correlation_matrix(independent)
     return {
-        "description": "Visits ⊥ RPV by construction; sales = visits × rpv.",
+        "description": "Visits と RPV を独立に生成、sales = visits × rpv で定義",
         "corr_matrix": corr,
         "corr_visits_rpv": float(corr.loc["visits", "rpv"]),
         "corr_sales_visits": float(corr.loc["sales", "visits"]),
         "corr_sales_rpv": float(corr.loc["sales", "rpv"]),
         "moral": (
-            "corr(sales, visits) and corr(sales, rpv) are both ~0.5–0.8 "
-            "while corr(visits, rpv) ≈ 0. The high marginal correlations "
-            "are an artifact of the multiplicative identity."
+            "corr(sales, visits) と corr(sales, rpv) は両方 0.5–0.8 と高いが、"
+            "corr(visits, rpv) ≈ 0 で構造的には独立。高い親子相関は"
+            "乗算恒等式の副産物にすぎず、分解の妥当性を保証しない。"
         ),
     }
 
@@ -89,9 +89,9 @@ def run_exp02_hidden_tradeoff(n: int = 4000, seed: int = 0) -> dict[str, Any]:
         "neg_corr_sales_visits": float(neg[["sales", "visits"]].corr().iloc[0, 1]),
         "neg_corr_sales_rpv": float(neg[["sales", "rpv"]].corr().iloc[0, 1]),
         "moral": (
-            "Strong negative corr(visits, rpv) coexists with positive "
-            "corr(sales, visits) and corr(sales, rpv) — the tree shows "
-            "the child→parent links but never surfaces the sibling link."
+            "兄弟ノード間に強い負の相関 (ρ=−0.7) があっても、子→親の相関は依然として正のまま。"
+            "ツリー視点では兄弟間のトレードオフが完全に視野から消える。"
+            "施策設計者は『両方を上げればよい』と素朴に誤認しやすい。"
         ),
     }
 
@@ -111,9 +111,10 @@ def run_exp03_elasticity_roi() -> dict[str, Any]:
         "leader_by_elasticity": str(table["elasticity"].idxmax()),
         "leader_by_roi": str(table["roi"].idxmax()),
         "moral": (
-            "RPV has 2× the elasticity of Visits but 20× the cost — the "
-            "ROI ranking inverts. The tree visualization does not contain "
-            "the cost dimension that makes this decision."
+            "RPV の弾力性は Visits の 2 倍だが、施策コストが 20 倍かかるため "
+            "ROI は逆転する。ツリー上の『インパクトの大きさ』は優先順位の "
+            "必要条件ですらあっても十分条件ではない。コスト次元は"
+            "ツリーの外にあり、ICE/RICE のような外挿フレームでしか統合できない。"
         ),
     }
 
@@ -127,9 +128,10 @@ def run_exp04_cohort_blindness(seed: int = 0) -> dict[str, Any]:
         "aggregate": aggregate_view(df),
         "cohort_breakdown": cohort_view(df),
         "moral": (
-            "The period aggregate (~10% churn) is a weighted average of "
-            "very different cohort behaviors (4–5% for new/mature, ~40% "
-            "for at-risk). A metric tree presents only the average."
+            "期間集計の churn 率 (約 10%) は、まったく異なるコホート挙動 "
+            "(新規/成熟は 4–5%、離脱間近は約 40%) の加重平均にすぎない。"
+            "ツリーが見せるのは平均値のみ。施策が必要な離脱間近コホートは"
+            "見えず、効かない一律施策に予算が流れる。"
         ),
     }
 
@@ -155,8 +157,9 @@ def run_exp05_natural_variation(seed: int = 0) -> dict[str, Any]:
             float(ts_benign.iloc[24]["value"]), band_benign
         ),
         "moral": (
-            "A 4% drop falls inside the ±2σ band of natural fluctuation. "
-            "Without that test the tree triggers an RCA on noise."
+            "4% 程度の下落は ±2σ の自然変動帯の中に収まる。"
+            "ツリーは時間軸を持たないので、この有意性判定をスキップしたまま "
+            "ノイズに対して RCA を走らせ、存在しない原因を探す袋小路に分析者を閉じ込める。"
         ),
     }
 
@@ -183,9 +186,9 @@ def run_exp06_mix_shift(seed: int = 0) -> dict[str, Any]:
         "composition_t0": composition_breakdown(period_t0),
         "composition_t1": composition_breakdown(period_t1),
         "moral": (
-            "Per-segment churn rates are identical across periods. The "
-            "aggregate Churn MRR moves substantially because Enterprise "
-            "share grew from 5% to 15%. Nothing operational changed."
+            "セグメント別 churn 率は両期間で完全に同一。集計 Churn MRR が大きく動いた"
+            "のは、Enterprise の構成比が 5% → 15% に増えたから。"
+            "オペレーション上は何も変わっていないのに、ツリーは『悪化した』と読み解く。"
         ),
     }
 
@@ -215,10 +218,11 @@ def run_exp07_order_dependence(seed: int = 0) -> dict[str, Any]:
         ),
         "anova_type3": anova_type3_ss(df, "churned", ["region", "channel", "segment"]),
         "moral": (
-            "Region-first vs Channel-first produce two different "
-            "diagnoses ('EMEA problem' vs 'Partner problem') from the "
-            "same data. Type I SS shows the same order-dependence; "
-            "Type III SS produces a single, order-free attribution."
+            "Region 先行と Channel 先行の逐次分解は、同じデータから"
+            "『EMEA 問題』と『Partner 問題』という相反する診断を出す。"
+            "ANOVA Type I 平方和も同じ順序依存を示し、Type III 平方和は"
+            "順序非依存の attribution を返す。これは分析者の不注意ではなく、"
+            "逐次分解そのものの数学的性質に由来する偏り。"
         ),
     }
 
@@ -239,9 +243,10 @@ def run_exp08_iv_woe_binary(seed: int = 0) -> dict[str, Any]:
         "channel_iv": channel_iv,
         "partner_woe": float(channel_table.loc["Partner", "woe"]),
         "moral": (
-            f"Channel IV ({channel_iv:.3f}) dominates Region and Segment. "
-            f"Partner WOE = {float(channel_table.loc['Partner', 'woe']):+.3f} "
-            "marks Partner as over-represented in churn — order-free."
+            f"Channel の IV ({channel_iv:.3f}) が Region・Segment を圧倒。"
+            f"Partner WOE = {float(channel_table.loc['Partner', 'woe']):+.3f} という"
+            "強い負の値が、Partner が churn 顧客の中に過剰偏在していることを"
+            "順序の選択なしに一意に特定する。"
         ),
     }
 
@@ -264,9 +269,9 @@ def run_exp09_iv_woe_continuous(seed: int = 0) -> dict[str, Any]:
         "segment_iv": segment_iv,
         "enterprise_woe": float(segment_table.loc["Enterprise", "woe"]),
         "moral": (
-            "On dollar-weighted IV/WOE the leading dimension flips from "
-            "Channel to Segment; Enterprise WOE is the highest positive "
-            "value. Same data, different question, different answer."
+            "ターゲットを件数からドルに変えた瞬間、勝者次元が Channel → Segment に"
+            "完全に反転する。Enterprise の正の WOE は『件数比に対して MRR を集中させて"
+            "失っている領域』の指標。同じデータから、問いを変えるだけで違う答えが出る。"
         ),
     }
 
@@ -290,10 +295,10 @@ def run_exp10_hotspot_intersection(seed: int = 0) -> dict[str, Any]:
             hot["churned_mrr"].sum() / total_churned_mrr
         ),
         "moral": (
-            "Partner × Enterprise is a tiny share of the customer base "
-            "but absorbs a disproportionate slice of churned MRR. "
-            "Tree-style sequential drilldown cannot surface this "
-            "intersection from a single decomposition path."
+            "Partner × Enterprise セルは全顧客のごく一部しか占めないが、"
+            "churned MRR では何倍もの不釣り合いに大きい比率を背負う。"
+            "ツリー型の逐次分解は単一の分解パスしか提示できないため、"
+            "この交点は原理的に浮かび上がらない。"
         ),
     }
 
@@ -346,10 +351,9 @@ def run_exp11_denominator_swap(seed: int = 0) -> dict[str, Any]:
         "segment_woe_by_cac": seg_cac,
         "enterprise_woe_by_denominator": enterprise_woes,
         "moral": (
-            "Enterprise's apparent risk shrinks dramatically when the "
-            "denominator is active MRR (it's only proportional to its "
-            "revenue base). 'Correct decomposition' does not exist; "
-            "different denominators answer different questions."
+            "Enterprise の WOE は、分母をアクティブ MRR に変えた途端 +1.46 → 約 0 に"
+            "縮む — 収益基盤に対しては比例的なだけだったから。"
+            "『正しい単一の分解』は存在しない。違う分母は違う問いに答える。"
         ),
     }
 
@@ -381,8 +385,8 @@ def run_exp12_time_inversion(seed: int = 0) -> dict[str, Any]:
         "winner_t0": str(iv_t0.iloc[0]["dimension"]),
         "winner_t1": str(iv_t1.iloc[0]["dimension"]),
         "moral": (
-            "The leading dimension is data-dependent and time-dependent. "
-            "A tree carved into a semantic layer in quarter Q has no "
-            "claim on quarter Q+1."
+            "勝つ次元はデータ依存・時間依存。前四半期にセマンティックレイヤーへ"
+            "焼き付けたツリーは、今四半期にはまったく嘘になっている。"
+            "セマンティックレイヤーで固定すべきはメトリック定義であって、分解次元ではない。"
         ),
     }

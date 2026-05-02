@@ -68,11 +68,11 @@ def drilldown(
             .sort_values("n_event", ascending=False)
         )
         headline = (
-            f"{top} accounts for "
-            f"{first_ranking.loc[top, 'share_of_event']:.1%} of all events "
-            f"(rate {first_ranking.loc[top, 'rate']:.1%}); "
-            f"within {top} the leading {second_dim} is "
-            f"{second_ranking.index[0]}."
+            f"{top} が全イベントの "
+            f"{first_ranking.loc[top, 'share_of_event']:.1%} を占める"
+            f"（イベント率 {first_ranking.loc[top, 'rate']:.1%}）。"
+            f"{top} 内では {second_dim} のうち "
+            f"{second_ranking.index[0]} が最大。"
         )
     else:
         first_ranking = (
@@ -90,10 +90,10 @@ def drilldown(
             .sort_values("value", ascending=False)
         )
         headline = (
-            f"{top} captures "
-            f"{first_ranking.loc[top, 'share_of_value']:.1%} of total {value_col}; "
-            f"within {top} the leading {second_dim} is "
-            f"{second_ranking.index[0]}."
+            f"{top} が {value_col} 全体の "
+            f"{first_ranking.loc[top, 'share_of_value']:.1%} を占める。"
+            f"{top} 内では {second_dim} のうち "
+            f"{second_ranking.index[0]} が最大。"
         )
 
     return DrilldownResult(
