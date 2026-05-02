@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual environments
+.venv/
+
+# Test/cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# marimo
+.marimo/
+__marimo__/
+
+# Generated reports / plots
+*.html
+!doc/**/*.html
+notebooks/**/*.png
+notebooks/**/*.svg
+report_output/
+
+# OS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
