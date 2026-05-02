@@ -19,12 +19,12 @@ Paul Levchuk による2本の Medium 記事の主張を Python による数値�
 | 4 | コホート盲点 | §3.4 | 集計~9% / at-risk コホート~38% |
 | 5 | 自然変動と有意性 | §4.1 | 4% 下落は ±2σ 帯の中 |
 | 6 | サイレントなミックスシフト | §4.2/§12.2 | rate 固定で MRR が +54% |
-| 7 | 分解順序の依存性 | §8 | EMEA story と Partner story が両立 |
-| 8 | 二値 IV/WOE | §9.3 | Partner WOE ≈ −0.89（原文 −0.86） |
-| 9 | 連続値 IV/WOE | §10.3 | Enterprise WOE ≈ +1.44（原文 +1.48） |
-| 10 | 交点ホットスポット | §10.4 | Partner×Enterprise が顧客0.9% で MRR 6.5% |
-| 11 | 分母スワップ | §11 | Enterprise WOE が分母で +1.44 → −0.08 |
-| 12 | ツリーの時間反転 | §12 | t=0 で IV<0.01、t=1 で IV=0.26 |
+| 7 | 分解順序の依存性 | §8 | EMEA 43.7% (rate 13.2%) vs Partner 39.1% (rate 24.2%) |
+| 8 | 二値 IV/WOE | §9.3 | Partner WOE ≈ −0.91（原文 −0.86） |
+| 9 | 連続値 IV/WOE | §10.3 | Enterprise WOE ≈ +1.46（原文 +1.48） |
+| 10 | 交点ホットスポット | §10.4 | Partner×Enterprise が顧客0.9% で MRR 7.2% |
+| 11 | 分母スワップ | §11 | Enterprise WOE が分母で +1.46 → ≈0 |
+| 12 | ツリーの時間反転 | §12 | t=0 で IV<0.01、t=1 で IV≈0.27 |
 
 ## ディレクトリ構成
 
@@ -73,6 +73,7 @@ uv run marimo export html notebooks/showcase/summary.py         -o summary.html
 - **計算ロジックは `src/` に一本化**。同じ関数が showcase / sandbox / test の三方から呼ばれるので、原文数値の出所が一意になる。
 - **実験はオーケストレーション関数 `run_expNN_*` に集約**。dict を返すだけで描画はしない。notebook 側が表示と図を担当する。
 - **テスト固定の数値**（Partner WOE ≈ −0.86, Enterprise WOE ≈ +1.48）は `pytest.approx(..., abs=0.10〜0.15)` のトレランスで保護。乱数シードを固定。
+- **DGP のサンプリング誤差**: n=5,900 で 1 シードあたり ±1〜2pp の変動がある。DGP パラメータは20シード平均で原文値とほぼ一致するよう（Partner share 37.66%, EMEA share 43.80%, WOE Partner −0.849, WOE Enterprise +1.53）チューニングしてある。
 - **HTML 出力は `marimo export html`** に任せる。装飾は最小限（matplotlib 標準）。
 
 ## ライセンス

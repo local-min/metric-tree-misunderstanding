@@ -39,20 +39,20 @@ class DGPParams:
     n_customers: int = 5900
 
     region_weights: dict[str, float] = field(
-        default_factory=lambda: {"NA": 0.40, "EMEA": 0.35, "APAC": 0.25}
+        default_factory=lambda: {"NA": 0.40, "EMEA": 0.38, "APAC": 0.22}
     )
     segment_weights: dict[str, float] = field(
         default_factory=lambda: {"SMB": 0.70, "Mid-Market": 0.24, "Enterprise": 0.06}
     )
     channel_weights_by_region: dict[str, dict[str, float]] = field(
         default_factory=lambda: {
-            "NA":   {"Organic": 0.45, "Paid": 0.40, "Partner": 0.15},
-            "EMEA": {"Organic": 0.30, "Paid": 0.40, "Partner": 0.30},
-            "APAC": {"Organic": 0.50, "Paid": 0.45, "Partner": 0.05},
+            "NA":   {"Organic": 0.55, "Paid": 0.30, "Partner": 0.15},
+            "EMEA": {"Organic": 0.40, "Paid": 0.30, "Partner": 0.30},
+            "APAC": {"Organic": 0.55, "Paid": 0.40, "Partner": 0.05},
         }
     )
     churn_rate_by_channel: dict[str, float] = field(
-        default_factory=lambda: {"Organic": 0.074, "Paid": 0.09, "Partner": 0.22}
+        default_factory=lambda: {"Organic": 0.078, "Paid": 0.090, "Partner": 0.22}
     )
     arpu_mean_by_segment: dict[str, float] = field(
         default_factory=lambda: {"SMB": 40.0, "Mid-Market": 180.0, "Enterprise": 450.0}
